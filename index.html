@@ -1,0 +1,97 @@
+<!DOCTYPE html> 
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Israel ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+    <!-- MENÚ PRINCIPAL -->
+    <div id="screen-menu" class="game-container screen active">
+      <div class="header-bar">
+        <span>PARA: MI PERSONA FAVORITA ❤️</span>
+      </div>
+
+      <div class="couple-avatar">
+        <img src="PORTADA.png" alt="Nuestra Portada Pokémon" class="couple-img">
+      </div>
+
+      <div class="menu-box">
+        <button class="btn-menu" onclick="showScreen('screen-playlist')">
+          <span>MÚSICA QUE ME RECUERDA A TI</span> <span class="icon">💿</span>
+        </button>
+        <button class="btn-menu" onclick="showScreen('screen-carta')">
+          <span>UN MENSAJITO PARA TI</span> <span class="icon">💌</span>
+        </button>
+        <button class="btn-menu highlight" onclick="showScreen('screen-pokebolas')">
+          <span>ESCOGE LA CORRECTA</span> <span class="icon">👀</span>
+        </button>
+        <button class="btn-menu" onclick="showScreen('screen-pastel')">
+          <span>QUEREMOS PASTEL, PASTEL</span> <span class="icon">🎂</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 1: PLAYLIST -->
+    <div id="screen-playlist" class="game-container screen">
+      <h2>💿 MÚSICA 💿</h2>
+      <div class="content-box text-center">
+        <p>Canciones que me recuerdan a ti:</p>
+        <div class="playlist-link">
+          <a href="https://youtube.com/playlist?list=PLHjPNqNc8wVk&si=P6mbjQPpXxUoSGTA" target="_blank">
+            <img src="DIBUJITOS/YOUTUBE.png" alt="Portada de la lista" class="yt-banner">
+          </a>
+        </div>
+      </div>
+      <button class="btn-back" onclick="showScreen('screen-menu')">◀ VOLVER</button>
+    </div>
+
+
+   <!-- PANTALLA 2: CARTA -->
+<div id="screen-carta" class="game-container screen">
+  <h2>💌 TE LLEGÓ UNA CARTA 💌</h2>
+  <div class="content-box letter-box">
+    <p id="letter-text"></p>
+  </div>
+  <button class="btn-back" onclick="showScreen('screen-menu')">◀ VOLVER</button>
+</div>
+
+    <!-- PANTALLA 3: POKÉBOLAS -->
+    <div id="screen-pokebolas" class="game-container screen">
+      <h2>👀 ESCOGE LA CORRECTA 👀</h2>
+      <p class="subtitle">Solo una guarda a tu Pokémon favorito...</p>
+      <div id="pokeball-grid" class="pokeball-grid"></div>
+
+      <div id="pokemon-reveal" class="pokemon-reveal hidden">
+        <img id="revealed-pokemon-img" src="" alt="Pokémon">
+        <p id="pokeball-msg" class="message-box"></p>
+      </div>
+
+      <button class="btn-back" onclick="showScreen('screen-menu')">◀ VOLVER</button>
+    </div>
+
+    <!-- PANTALLA 4: PASTEL -->
+    <div id="screen-pastel" class="game-container screen">
+      <h2>🎂 PASTEL PASTEL 🎂</h2>
+      <p class="subtitle">Haz clic en el pastel para descubrir sorpresas</p>
+
+      <div class="cake-area" onclick="nextMemory()">
+        <div class="pixel-cake">🍰</div>
+      </div>
+
+      <div id="memory-card" class="memory-card hidden">
+        <img id="memory-img" src="" alt="Nosotros como...">
+        <p id="memory-text"></p>
+      </div>
+
+      <button class="btn-back" onclick="showScreen('screen-menu')">◀ VOLVER</button>
+    </div>
+
+    <script src="script,js"></script>
+  </body>
+</html>

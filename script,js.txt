@@ -1,0 +1,208 @@
+document.addEventListener("DOMContentLoaded", () => {
+
+  let audioCtx = null;
+  function getAudioContext() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  // --- REPRODUCTOR DE SONIDOS RETRO (8-BIT) ---
+  const playSound = (type) => {
+    const ctx = getAudioContext();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    const now = ctx.currentTime;
+
+    if (type === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.08);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now);
+      osc.stop(now + 0.08);
+
+    } else if (type === 'error') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(200, now);
+      osc.frequency.setValueAtTime(140, now + 0.1);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.start(now);
+      osc.stop(now + 0.2);
+
+    } else if (type === 'success') {
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, i) => {
+        const noteOsc = ctx.createOscillator();
+        const noteGain = ctx.createGain();
+        noteOsc.type = 'sine';
+        noteOsc.frequency.setValueAtTime(freq, now + i * 0.12);
+        noteGain.gain.setValueAtTime(0.06, now + i * 0.12);
+        noteGain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.25);
+        noteOsc.connect(noteGain);
+        noteGain.connect(ctx.destination);
+        noteOsc.start(now + i * 0.12);
+        noteOsc.stop(now + i * 0.12 + 0.25);
+      });
+    }
+  };
+
+  // --- SONIDO DE CARTA (SUAVE TIPO MARIMBA / XILÓFONO) ---
+  const playSoftLetterSound = () => {
+    const ctx = getAudioContext();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine'; // Onda suave y armónica
+    // Frecuencias sutiles tipo gota de agua / xilófono
+    const pitches = [523.25, 587.33, 659.25, 698.46]; 
+    const randomPitch = pitches[Math.floor(Math.random() * pitches.length)];
+
+    osc.frequency.setValueAtTime(randomPitch, ctx.currentTime);
+    gain.gain.setValueAtTime(0.02, ctx.currentTime); // Volumen muy bajo para no ser molesto
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.05);
+  };
+
+  // --- EFECTO MAQUINA DE ESCRIBIR ---
+  const letterText = "¡Hola, mi amor!\n\nEscribo esto para decirte lo mucho que te amo y lo feliz que me haces cada día. Eres mi compañero de aventuras favorito en todo el mundo.\n\n¡Gracias por ser el mejor Entrenador Pokémon de mi vida! ❤️";
+  let letterInterval = null;
+
+  function typeLetter() {
+    const letterContainer = document.querySelector('.letter-box');
+    if (!letterContainer) return;
+
+    letterContainer.textContent = "";
+    clearInterval(letterInterval);
+
+    let index = 0;
+    const speed = 45; // Ritmo cómodo de lectura
+
+    letterInterval = setInterval(() => {
+      if (index < letterText.length) {
+        const char = letterText.charAt(index);
+        letterContainer.textContent += char;
+
+        // Toca el sonido suave solo cada 2 caracteres para no saturar el oído
+        if (char.trim() !== "" && index % 2 === 0) {
+          playSoftLetterSound();
+        }
+
+        index++;
+      } else {
+        clearInterval(letterInterval);
+      }
+    }, speed);
+  }
+
+  // --- NAVEGACIÓN ENTRE PANTALLAS ---
+  window.showScreen = function(screenId) {
+    playSound('click');
+    
+    // Si sale de la carta, detiene la animación
+    if (screenId !== 'screen-carta') {
+      clearInterval(letterInterval);
+    }
+
+    const screens = document.querySelectorAll('.screen');
+    screens.forEach(s => s.classList.remove('active'));
+    
+    const targetScreen = document.getElementById(screenId);
+    if (targetScreen) {
+      targetScreen.classList.add('active');
+      
+      if (screenId === 'screen-carta') {
+        typeLetter();
+      }
+    }
+  };
+
+  // --- LÓGICA DE POKÉBOLAS (11 ERRORES + BRELOOM) ---
+  const pokemons = [
+    { name: "Pikachu", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png", isBreloom: false },
+    { name: "Charmander", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png", isBreloom: false },
+    { name: "Squirtle", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png", isBreloom: false },
+    { name: "Bulbasaur", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png", isBreloom: false },
+    { name: "Breloom", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/286.png", isBreloom: true },
+    { name: "Eevee", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png", isBreloom: false },
+    { name: "Jigglypuff", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png", isBreloom: false },
+    { name: "Psyduck", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/54.png", isBreloom: false },
+    { name: "Snorlax", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png", isBreloom: false },
+    { name: "Gengar", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/94.png", isBreloom: false },
+    { name: "Togepi", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/175.png", isBreloom: false },
+    { name: "Meowth", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/52.png", isBreloom: false }
+  ];
+
+  const shuffledPokemons = pokemons.sort(() => Math.random() - 0.5);
+
+  const pokeballGrid = document.getElementById('pokeball-grid');
+  const pokemonReveal = document.getElementById('pokemon-reveal');
+  const revealedImg = document.getElementById('revealed-pokemon-img');
+  const pokeballMsg = document.getElementById('pokeball-msg');
+
+  if (pokeballGrid) {
+    shuffledPokemons.forEach((pokemon) => {
+      const ball = document.createElement('div');
+      ball.classList.add('pokeball-item');
+      
+      const center = document.createElement('div');
+      center.classList.add('pokeball-center');
+      ball.appendChild(center);
+
+      ball.addEventListener('click', () => {
+        pokemonReveal.classList.remove('hidden');
+        revealedImg.src = pokemon.sprite;
+
+        if (pokemon.isBreloom) {
+          playSound('success');
+          pokeballMsg.style.color = "#2b9348";
+          pokeballMsg.textContent = "¡ENCONTRASTE A BRELOOM! 🍄💚 ¡Has descubierto el secreto especial! Te amo con todo mi corazón.";
+        } else {
+          playSound('error');
+          pokeballMsg.style.color = "#a4161a";
+          pokeballMsg.textContent = `¡Apareció un ${pokemon.name}! Este no es nuestro Pokémon secreto. ¡Sigue buscando!`;
+        }
+      });
+
+      pokeballGrid.appendChild(ball);
+    });
+  }
+
+  // --- LÓGICA DEL PASTEL Y GALERÍA ---
+  const memories = [
+    { img: "https://via.placeholder.com/200x150/ffb3ba/333333?text=Nuestra+Primera+Cita", text: "Nuestra primera cita juntos 🍦" },
+    { img: "https://via.placeholder.com/200x150/bae1ff/333333?text=Viaje+Juntos", text: "Aquel viaje inolvidable ✈️" },
+    { img: "https://via.placeholder.com/200x150/ffffba/333333?text=Cosas+Graciosas", text: "Siempre haciéndonos reír 😂" }
+  ];
+
+  let currentMemory = 0;
+
+  window.nextMemory = function() {
+    playSound('click');
+    const card = document.getElementById('memory-card');
+    const img = document.getElementById('memory-img');
+    const text = document.getElementById('memory-text');
+
+    if (card && img && text) {
+      card.classList.remove('hidden');
+      img.src = memories[currentMemory].img;
+      text.textContent = memories[currentMemory].text;
+      currentMemory = (currentMemory + 1) % memories.length;
+    }
+  };
+
+});

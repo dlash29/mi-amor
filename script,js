@@ -1,0 +1,206 @@
+document.addEventListener("DOMContentLoaded", () => {
+
+  // --- REPRODUCTOR DE SONIDOS RETRO (8-BIT) ---
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  // Sonido de clic en botones estilo Pokémon
+  function playClickSound() {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // Tono D5
+    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08); // Tono A5
+    
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+    
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.08);
+  }
+
+  // Sonido ligero para cada letra (Beep de texto de diálogo Pokémon)
+  function playTextSound() {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+    
+    gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+    
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.03);
+  }
+
+  // --- TEXTO COMPLETO DE LA CARTA ---
+  const fullLetterText = `De entre 8.312.792.345 personas que existen en el mundo, entre tantas personas que nacen, crecen, viven y algún día mueren, yo me siento muy privilegiada. Y no hablo de un privilegio material ni económico; hablo del privilegio de conocerte, de saber quién es Israel, qué le gusta, qué no le gusta, qué lo hace feliz, qué lo enoja y hasta esas pequeñas cosas que quizás para otros no significan nada, pero que para mí hacen parte de la persona que amo.\n\nTambién tengo el privilegio de quererte a 8.350 kilómetros de distancia. Vivimos en horarios completamente diferentes, tenemos una distancia bastante grande entre nosotros y sí, es duro, bastante. Hay días en los que quisiera que esa distancia simplemente no existiera, poder tenerte cerca, abrazarte, molestarte, darte un beso o simplemente estar contigo sin tener que mirar una pantalla. Pero, aun así, siempre tengo el deseo de que algún día pueda abrazar a mi personita que vive tan lejos de mí.\n\nTal vez esto es un reto. Uno que no se puede solucionar simplemente diciendo “lo dejo” de un día para otro, porque no somos así y porque lo que sentimos es demasiado humano, demasiado real como para desaparecer de un momento a otro.\n\nContigo he reconstruido una parte de mí que pensé que estaba rota, o que simplemente ya no funcionaba. Tú conoces mis circunstancias, sabes muchas de las cosas que me han pasado y, aun así, sigues estando ahí, exigiéndome cada día un poquito más de mí. Y creo que eso también es ser valiente, porque más de uno se habría rendido.\n\nHoy cumples 26 años. Hace 26 años nacía un niño en una familia amorosa y consentidora; un niño que después vivió su infancia, su adolescencia, su juventud y que ahora está viviendo su adultez. Y mira cómo pasa el tiempo… cada vez nos hacemos más y más mayores. Me gusta pensar en todas las versiones de ti que han existido antes de que yo llegara a conocerte. Ese niño que fuiste, ese adolescente que creció, ese joven que tomó decisiones y la persona que eres ahora.\n\nMira cuánto has evolucionado con cada día que ha pasado. Lo bueno, lo malo, tus errores, tus aprendizajes, tus cambios… todo eso también te ha convertido en quien eres hoy. Y me alegra muchísimo haberte conocido en esta etapa de tu vida.\n\nTambién me alegra haberte abierto mi corazón. Tarde, sí… bastante tarde, para qué mentir. Me costó muchísimo darme cuenta de que quizás eras mi otra mitad. No fue fácil, créeme, y todavía hay días en los que cuesta un poquito, pero voy de poco a poquito, como te digo algunas veces: un día a la vez.\n\nDesde el día uno en que nos conocimos, independientemente de las circunstancias, has sido respetuoso, tierno y amoroso conmigo, y eso lo aprecio muchísimo. Porque sí, puede parecer lo mínimo que una persona merece, pero cuando alguien realmente te trata así, se siente diferente.\n\nContigo puedo ser yo. Sin máscaras, sin tener que fingir que todo está bien cuando no lo está. Incluso cuando paso semanas tristes, cuando no tengo ganas de hacer nada o cuando siento que estoy perdida en mi propia cabeza, tú consigues sacarme una sonrisa. Y de alguna manera me haces recordar que no soy una mala persona, que todavía puedo querer, sentir y hacer feliz a alguien.\n\nY están también nuestros buenos días y nuestras buenas noches. Creo que esa es una de mis partes favoritas y más preciadas de nuestra relación. Incluso cuando sabemos que tenemos que despedirnos, siempre existe ese pequeño mensaje para desearle suerte al otro, decirle que lo quieres, preguntarle cómo está o simplemente dejarle un “buenas noches” antes de dormir. Puede parecer algo pequeño, pero para mí hace especial lo nuestro.\n\nY, por supuesto, no podían faltar nuestros miau miau y nuestros oink oink. Porque supongo que así es como funciona nuestro extraño y bonito idioma del amor.\n\nEs curioso pensar que pasaste de ser un simple “holii” a un “holiii mi amor”, “amorcito”, “mi niño”, “Pinky” y tantos otros nombres que probablemente solo nosotros entendemos. Gracias por dejarme conocer cada una de esa versiones de ti y por permitirme construir contigo esta pequeña historia que, aunque tenga 8.350 kilómetros de por medio, se siente tan cerquita algunas veces.\n\nHoy quiero desearte un muy feliz cumpleaños.\n\nQuiero que este nuevo año de vida te traiga muchísimas cosas bonitas. Que puedas cumplir tus metas, descubrir cosas nuevas, reír muchísimo, equivocarte, aprender, crecer y seguir convirtiéndote en esa persona que quieres llegar a ser. Espero que nunca olvides lo valioso que eres y todo lo que has logrado hasta llegar hasta aquí.\n\nY también espero poder estar presente en muchos de tus próximos cumpleaños, aunque por ahora tenga que hacerlo desde lejos, con una pantalla de por medio y probablemente con nuestros horarios completamente desordenados.\n\nOjalá algún día podamos mirar atrás y decir: “¿Te acuerdas cuando nos separaban 8.350 kilómetros?”. Y que en ese momento ya no sea una distancia que nos duela, sino una historia que contar.\n\nMientras llega ese día, quiero seguir conociéndote, seguir aprendiendo de ti, seguir compartiendo contigo mis días y acompañarte en los tuyos.\n\nGracias por existir hace 26 años y, sobre todo, gracias por haber coincidir conmigo entre tantas personas en este mundo.\n\nFeliz cumpleaños, mi niño.\nTe quiero muchísimo.\nY aunque estés a 8.350 kilómetros de mí, sigues siendo mi personita. ♡\n\nMiau miau.\nOink oink.\nY un holiii mi amor, para siempre.`;
+
+  let letterInterval = null;
+
+  // EFECTO MÁQUINA DE ESCRIBIR CON SONIDO
+  function typeWriter() {
+    const letterTextElem = document.getElementById('letter-text');
+    const letterBox = document.querySelector('.letter-box');
+    if (!letterTextElem) return;
+
+    letterTextElem.innerHTML = '';
+    let i = 0;
+    
+    if (letterBox) {
+      letterBox.scrollTop = 0;
+    }
+    
+    if (letterInterval) clearInterval(letterInterval);
+
+    letterInterval = setInterval(() => {
+      if (i < fullLetterText.length) {
+        const char = fullLetterText.charAt(i);
+        
+        if (char === '\n') {
+          letterTextElem.innerHTML += '<br>';
+        } else {
+          letterTextElem.innerHTML += char;
+          if (i % 3 === 0 && char !== ' ') {
+            playTextSound();
+          }
+        }
+        
+        i++;
+      } else {
+        clearInterval(letterInterval);
+      }
+    }, 35);
+  }
+
+  // --- CONTROL DE PANTALLAS ---
+  window.showScreen = function(screenId) {
+    playClickSound();
+    
+    const screens = document.querySelectorAll('.screen');
+    screens.forEach(s => s.classList.remove('active'));
+    
+    const targetScreen = document.getElementById(screenId);
+    if (targetScreen) {
+      targetScreen.classList.add('active');
+      
+      if (screenId === 'screen-carta') {
+        typeWriter();
+      } else {
+        if (letterInterval) clearInterval(letterInterval);
+      }
+    }
+  };
+
+  // --- POKÉBOLAS PERSONALIZADAS ---
+  const pokemons = [
+    { name: "Pikachu", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png", isBreloom: false, type: "ultraball" },
+    { name: "Jigglypuff", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png", isBreloom: false, type: "loveball" },
+    { name: "Clefairy", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/35.png", isBreloom: false, type: "loveball" },
+    { name: "Eevee", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png", isBreloom: false, type: "superball" },
+    { name: "Breloom", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/286.png", isBreloom: true, type: "safariball" },
+    { name: "Sylveon", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png", isBreloom: false, type: "loveball" },
+    { name: "Togepi", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/175.png", isBreloom: false, type: "superball" },
+    { name: "Psyduck", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/54.png", isBreloom: false, type: "ultraball" },
+    { name: "Snorlax", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png", isBreloom: false, type: "masterball" },
+    { name: "Gengar", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/94.png", isBreloom: false, type: "masterball" },
+    { name: "Slowpoke", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/79.png", isBreloom: false, type: "superball" },
+    { name: "Ditto", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png", isBreloom: false, type: "safariball" }
+  ];
+
+  const shuffledPokemons = pokemons.sort(() => Math.random() - 0.5);
+  const pokeballGrid = document.getElementById('pokeball-grid');
+  const pokemonReveal = document.getElementById('pokemon-reveal');
+  const revealedImg = document.getElementById('revealed-pokemon-img');
+  const pokeballMsg = document.getElementById('pokeball-msg');
+
+  if (pokeballGrid) {
+    pokeballGrid.innerHTML = '';
+    
+    shuffledPokemons.forEach((pokemon) => {
+      const ball = document.createElement('div');
+      ball.classList.add('pokeball-item');
+      
+      if (pokemon.type) {
+        ball.classList.add(pokemon.type);
+      }
+      
+      const center = document.createElement('div');
+      center.classList.add('pokeball-center');
+      ball.appendChild(center);
+
+      ball.addEventListener('click', () => {
+        playClickSound();
+        pokemonReveal.classList.remove('hidden');
+        revealedImg.src = pokemon.sprite;
+
+        if (pokemon.isBreloom) {
+          pokeballMsg.style.color = "#2b9348";
+          pokeballMsg.textContent = "¡ENCONTRASTE A BRELOOM! 🍄💚 ¡Has descubierto a tu Pokémon favorito! Eres mi niño favorito te quiero un montón.";
+        } else {
+          pokeballMsg.style.color = "#c93b67";
+          pokeballMsg.textContent = `¡Apareció un ${pokemon.name}! Este no es tu Pokémon favorito. ¡Sigue buscando!`;
+        }
+      });
+
+      pokeballGrid.appendChild(ball);
+    });
+  }
+
+  // --- PASTEL Y NAVEGACIÓN DE RECUERDOS ---
+  const memories = [
+    { 
+      img: "DIBUJITOS/1.PNG", 
+      text: "Shin-Chan" 
+    },
+    { 
+      img: "DIBUJITOS/2.PNG", 
+      text: "Kaguya-Sama" 
+    },
+    { 
+      img: "DIBUJITOS/3.PNG", 
+      text: "Minecraf ❤️" 
+    }
+  ];
+
+  let currentMemory = 0;
+
+  function updateMemoryCard() {
+    const card = document.getElementById('memory-card');
+    const img = document.getElementById('memory-img');
+    const text = document.getElementById('memory-text');
+
+    if (card && img && text) {
+      card.classList.remove('hidden');
+      img.src = memories[currentMemory].img;
+      text.textContent = memories[currentMemory].text;
+    }
+  }
+
+  window.showMemoryCard = function() {
+    playClickSound();
+    updateMemoryCard();
+  };
+
+  window.nextMemory = function() {
+    playClickSound();
+    currentMemory = (currentMemory + 1) % memories.length;
+    updateMemoryCard();
+  };
+
+  window.prevMemory = function() {
+    playClickSound();
+    currentMemory = (currentMemory - 1 + memories.length) % memories.length;
+    updateMemoryCard();
+  };
+
+}); // <-- ESTA ERA LA LLAVE Y PARENTÉSIS QUE FALTABAN
