@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (pokemon.isBreloom) {
           pokeballMsg.style.color = "#2b9348";
-          pokeballMsg.textContent = "¡ENCONTRASTE A BRELOOM! 🍄💚 ¡Has descubierto a tu Pokémon favorito! Eres mi niño favorito te quiero un montón.";
+          pokeballMsg.textContent = "¡ENCONTRASTE A BRELOOM! 🍄💚 ¡Has descubierto a tu Pokémon favorito! Eres mi niño y te quiero un montón.";
         } else {
           pokeballMsg.style.color = "#c93b67";
           pokeballMsg.textContent = `¡Apareció un ${pokemon.name}! Este no es tu Pokémon favorito. ¡Sigue buscando!`;
