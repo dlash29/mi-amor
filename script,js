@@ -3,15 +3,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- REPRODUCTOR DE SONIDOS RETRO (8-BIT) ---
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-  // Sonido de clic en botones estilo Pokémon
   function playClickSound() {
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     
     osc.type = 'square';
-    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // Tono D5
-    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08); // Tono A5
+    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
     
     gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
@@ -23,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
     osc.stop(audioCtx.currentTime + 0.08);
   }
 
-  // Sonido ligero para cada letra (Beep de texto de diálogo Pokémon)
   function playTextSound() {
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const osc = audioCtx.createOscillator();
@@ -47,7 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let letterInterval = null;
 
-  // EFECTO MÁQUINA DE ESCRIBIR CON SONIDO
   function typeWriter() {
     const letterTextElem = document.getElementById('letter-text');
     const letterBox = document.querySelector('.letter-box');
@@ -168,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     { 
       img: "3.png", 
-      text: "Minecraf ❤️" 
+      text: "Minecraft ❤️" 
     }
   ];
 
@@ -203,4 +200,4 @@ document.addEventListener("DOMContentLoaded", () => {
     updateMemoryCard();
   };
 
-}); // <-- ESTA ERA LA LLAVE Y PARENTÉSIS QUE FALTABAN
+});
