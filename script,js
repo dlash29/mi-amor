@@ -159,15 +159,15 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- PASTEL Y NAVEGACIÓN DE RECUERDOS ---
   const memories = [
     { 
-      img: "DIBUJITOS/1.PNG", 
+      img: "1.PNG", 
       text: "Shin-Chan" 
     },
     { 
-      img: "DIBUJITOS/2.PNG", 
+      img: "2.PNG", 
       text: "Kaguya-Sama" 
     },
     { 
-      img: "DIBUJITOS/3.PNG", 
+      img: "3.PNG", 
       text: "Minecraf ❤️" 
     }
   ];
